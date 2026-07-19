@@ -1,0 +1,421 @@
+body {
+    font-family: 'Quicksand', sans-serif;
+    overflow-x: hidden;
+    /* Mencegah scroll horizontal di HP */
+}
+
+h1,
+h2,
+h3,
+.brand-font {
+    font-family: 'Fredoka', sans-serif;
+}
+
+.card-hover {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+/* Efek hover dinonaktifkan di layar sentuh agar tidak 'nyangkut' */
+@media (hover: hover) {
+    .card-hover:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    }
+}
+
+.animate-on-scroll {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.animate-on-scroll.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Mobile Menu Animation */
+#mobile-menu {
+    transition: max-height 0.3s ease-in-out, opacity 0.3s ease-in-out;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+}
+
+#mobile-menu.active {
+    max-height: 500px;
+    opacity: 1;
+}
+
+/* Modal Animation - Responsif */
+#teacher-modal,
+#achievement-modal,
+#registration-modal,
+#complaint-modal {
+    transition: opacity 0.3s ease;
+}
+
+#modal-content,
+#ach-modal-content,
+#reg-modal-content,
+#comp-modal-content {
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transform: scale(0.95);
+}
+
+#teacher-modal.show #modal-content,
+#achievement-modal.show #ach-modal-content,
+#registration-modal.show #reg-modal-content,
+#complaint-modal.show #comp-modal-content {
+    transform: scale(1);
+}
+
+/* Custom Scrollbar untuk Modal di HP */
+.custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* ==========================================
+   ANIMATED BUBBLES BACKGROUND & GLASSMORPHISM
+   ========================================== */
+.bubbles-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.bubble {
+    position: absolute;
+    bottom: -100px;
+    width: 40px;
+    height: 40px;
+    background: rgba(37, 99, 235, 0.15);
+    border-radius: 50%;
+    animation: rise 15s infinite ease-in;
+}
+
+.bubble:nth-child(1) { left: 10%; width: 80px; height: 80px; animation-duration: 12s; background: rgba(37, 99, 235, 0.12); }
+.bubble:nth-child(2) { left: 20%; width: 30px; height: 30px; animation-duration: 18s; animation-delay: 2s; background: rgba(245, 158, 11, 0.15); }
+.bubble:nth-child(3) { left: 35%; width: 50px; height: 50px; animation-duration: 14s; animation-delay: 4s; background: rgba(16, 185, 129, 0.12); }
+.bubble:nth-child(4) { left: 50%; width: 70px; height: 70px; animation-duration: 16s; animation-delay: 1s; background: rgba(239, 68, 68, 0.1); }
+.bubble:nth-child(5) { left: 65%; width: 40px; height: 40px; animation-duration: 13s; animation-delay: 6s; background: rgba(139, 92, 246, 0.15); }
+.bubble:nth-child(6) { left: 80%; width: 90px; height: 90px; animation-duration: 20s; animation-delay: 3s; background: rgba(236, 72, 153, 0.12); }
+.bubble:nth-child(7) { left: 90%; width: 25px; height: 25px; animation-duration: 15s; animation-delay: 7s; background: rgba(37, 99, 235, 0.18); }
+.bubble:nth-child(8) { left: 25%; width: 45px; height: 45px; animation-duration: 17s; animation-delay: 9s; background: rgba(16, 185, 129, 0.15); }
+.bubble:nth-child(9) { left: 55%; width: 60px; height: 60px; animation-duration: 19s; animation-delay: 5s; background: rgba(245, 158, 11, 0.1); }
+.bubble:nth-child(10) { left: 75%; width: 35px; height: 35px; animation-duration: 14s; animation-delay: 11s; background: rgba(239, 68, 68, 0.15); }
+
+@keyframes rise {
+    0% {
+        transform: translateY(0) scale(1) rotate(0deg);
+        opacity: 0;
+        border-radius: 50%;
+    }
+    10% {
+        opacity: 0.8;
+    }
+    90% {
+        opacity: 0.8;
+    }
+    100% {
+        transform: translateY(-120vh) scale(1.3) rotate(360deg);
+        opacity: 0;
+        border-radius: 40%;
+    }
+}
+
+/* Glassmorphism utility for transparent backgrounds */
+nav {
+    background-color: rgba(255, 255, 255, 0.85) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+section {
+    position: relative;
+    z-index: 10;
+}
+
+#beranda {
+    background-color: transparent !important;
+}
+
+#profil, #kegiatan, #pengaduan {
+    background-color: rgba(255, 255, 255, 0.6) !important;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+#prestasi, #fasilitas, .bg-blue-50 {
+    background-color: rgba(243, 244, 246, 0.6) !important;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+/* ==========================================
+   DARK MODE CUSTOM STYLES
+   ========================================== */
+.dark body {
+    background-color: #0b0f19 !important;
+    color: #e5e7eb !important;
+}
+
+.dark #beranda {
+    background-image: none !important;
+    background-color: transparent !important;
+}
+
+.dark nav {
+    background-color: rgba(17, 24, 39, 0.85) !important;
+    border-color: rgba(31, 41, 55, 0.5) !important;
+}
+
+.dark #mobile-menu {
+    background-color: rgba(17, 24, 39, 0.95) !important;
+    border-color: rgba(31, 41, 55, 0.5) !important;
+}
+
+.dark #mobile-menu a {
+    color: #e5e7eb !important;
+}
+
+.dark #mobile-menu a:hover {
+    background-color: rgba(31, 41, 55, 0.5) !important;
+}
+
+.dark #mobile-menu-btn {
+    color: #e5e7eb !important;
+}
+
+.dark #mobile-menu-btn:hover {
+    background-color: rgba(31, 41, 55, 0.5) !important;
+}
+
+.dark #dark-mode-toggle-mobile,
+.dark #dark-mode-toggle-desktop {
+    color: #fbbf24 !important;
+}
+
+.dark #dark-mode-toggle-mobile:hover,
+.dark #dark-mode-toggle-desktop:hover {
+    background-color: rgba(31, 41, 55, 0.5) !important;
+}
+
+.dark #back-to-top {
+    background-color: #1f2937 !important;
+    color: #e5e7eb !important;
+    border-color: #374151 !important;
+}
+
+.dark #back-to-top:hover {
+    background-color: #2563eb !important;
+    color: #ffffff !important;
+}
+
+.dark #profil, .dark #kegiatan, .dark #pengaduan {
+    background-color: rgba(17, 24, 39, 0.6) !important;
+    border-color: rgba(31, 41, 55, 0.5) !important;
+}
+
+.dark #prestasi, .dark #fasilitas, .dark .bg-blue-50, .dark .bg-gray-50 {
+    background-color: rgba(15, 23, 42, 0.6) !important;
+}
+
+.dark footer {
+    background-color: rgba(3, 7, 18, 0.95) !important;
+    border-color: rgba(17, 24, 39, 0.5) !important;
+}
+
+/* Element color overrides for dark mode */
+.dark .text-gray-900 { color: #ffffff !important; }
+.dark .text-gray-800 { color: #f3f4f6 !important; }
+.dark .text-gray-700 { color: #e5e7eb !important; }
+.dark .text-gray-600 { color: #cbd5e1 !important; }
+.dark .text-gray-500 { color: #cbd5e1 !important; }
+.dark .text-gray-400 { color: #e5e7eb !important; }
+
+/* Add blue and red text/icon visibility overrides for dark mode */
+.dark .text-blue-800 { color: #93c5fd !important; }
+.dark .text-blue-600 { color: #60a5fa !important; }
+.dark .text-blue-500 { color: #93c5fd !important; }
+.dark .text-red-500 { color: #fca5a5 !important; }
+
+.dark .bg-white {
+    background-color: rgba(31, 41, 55, 0.8) !important;
+    color: #f3f4f6 !important;
+    border-color: rgba(55, 65, 81, 0.5) !important;
+}
+
+.dark .border-gray-100 { border-color: rgba(55, 65, 81, 0.4) !important; }
+.dark .border-gray-200 { border-color: rgba(55, 65, 81, 0.6) !important; }
+.dark .border-gray-300 { border-color: rgba(75, 85, 99, 0.6) !important; }
+
+/* Modals dark mode */
+.dark #modal-content,
+.dark #ach-modal-content,
+.dark #comp-modal-content,
+.dark #highlight-modal-content {
+    background-color: #111827 !important;
+    color: #f3f4f6 !important;
+    border-color: #1f2937 !important;
+}
+
+.dark input,
+.dark select,
+.dark textarea {
+    background-color: #1f2937 !important;
+    color: #ffffff !important;
+    border-color: #374151 !important;
+}
+
+.dark input::placeholder,
+.dark textarea::placeholder {
+    color: #94a3b8 !important;
+}
+
+.dark select option {
+    background-color: #1f2937 !important;
+    color: #ffffff !important;
+}
+
+/* Card color grid overlays in Dark Mode */
+.dark .bg-red-50 { background-color: rgba(239, 68, 68, 0.15) !important; border-color: rgba(239, 68, 68, 0.3) !important; }
+.dark .bg-green-50 { background-color: rgba(16, 185, 129, 0.15) !important; border-color: rgba(16, 185, 129, 0.3) !important; }
+.dark .bg-blue-50 { background-color: rgba(59, 130, 246, 0.15) !important; border-color: rgba(59, 130, 246, 0.3) !important; }
+.dark .bg-purple-50 { background-color: rgba(139, 92, 246, 0.15) !important; border-color: rgba(139, 92, 246, 0.3) !important; }
+.dark .bg-pink-50 { background-color: rgba(236, 72, 153, 0.15) !important; border-color: rgba(236, 72, 153, 0.3) !important; }
+.dark .bg-orange-50 { background-color: rgba(249, 115, 22, 0.15) !important; border-color: rgba(249, 115, 22, 0.3) !important; }
+.dark .bg-cyan-50 { background-color: rgba(6, 182, 212, 0.15) !important; border-color: rgba(6, 182, 212, 0.3) !important; }
+.dark .bg-emerald-50 { background-color: rgba(16, 185, 129, 0.15) !important; border-color: rgba(16, 185, 129, 0.3) !important; }
+.dark .bg-sky-50 { background-color: rgba(14, 165, 233, 0.15) !important; border-color: rgba(14, 165, 233, 0.3) !important; }
+.dark .bg-indigo-50 { background-color: rgba(99, 102, 241, 0.15) !important; border-color: rgba(99, 102, 241, 0.3) !important; }
+
+/* Hover effects for dark mode cards */
+.dark .hover\:bg-red-100:hover { background-color: rgba(239, 68, 68, 0.25) !important; }
+.dark .hover\:bg-green-100:hover { background-color: rgba(16, 185, 129, 0.25) !important; }
+.dark .hover\:bg-blue-100:hover { background-color: rgba(59, 130, 246, 0.25) !important; }
+.dark .hover\:bg-purple-100:hover { background-color: rgba(139, 92, 246, 0.25) !important; }
+.dark .hover\:bg-pink-100:hover { background-color: rgba(236, 72, 153, 0.25) !important; }
+.dark .hover\:bg-orange-100:hover { background-color: rgba(249, 115, 22, 0.25) !important; }
+.dark .hover\:bg-cyan-100:hover { background-color: rgba(6, 182, 212, 0.25) !important; }
+.dark .hover\:bg-emerald-100:hover { background-color: rgba(16, 185, 129, 0.25) !important; }
+.dark .hover\:bg-sky-100:hover { background-color: rgba(14, 165, 233, 0.25) !important; }
+.dark .hover\:bg-indigo-100:hover { background-color: rgba(99, 102, 241, 0.25) !important; }
+
+.dark .bg-blue-100 { background-color: rgba(37, 99, 235, 0.2) !important; border-color: rgba(37, 99, 235, 0.4) !important; }
+.dark .bg-pink-100 { background-color: rgba(236, 72, 153, 0.2) !important; border-color: rgba(236, 72, 153, 0.4) !important; }
+
+.dark .text-primary { color: #60a5fa !important; }
+.dark .text-secondary { color: #fbbf24 !important; }
+.dark .text-pink-600 { color: #f472b6 !important; }
+.dark .text-pink-500 { color: #f472b6 !important; }
+.dark .text-sky-600 { color: #38bdf8 !important; }
+.dark .text-sky-500 { color: #38bdf8 !important; }
+
+/* Additional background, borders, and text colors for dark mode visibility */
+.dark .bg-rose-50 { background-color: rgba(244, 63, 94, 0.15) !important; border-color: rgba(244, 63, 94, 0.3) !important; }
+.dark .bg-lime-50 { background-color: rgba(132, 204, 22, 0.15) !important; border-color: rgba(132, 204, 22, 0.3) !important; }
+.dark .bg-yellow-50 { background-color: rgba(234, 179, 8, 0.15) !important; border-color: rgba(234, 179, 8, 0.3) !important; }
+
+.dark .border-rose-100 { border-color: rgba(244, 63, 94, 0.3) !important; }
+.dark .border-lime-100 { border-color: rgba(132, 204, 22, 0.3) !important; }
+.dark .border-yellow-100 { border-color: rgba(234, 179, 8, 0.3) !important; }
+.dark .border-yellow-200 { border-color: rgba(234, 179, 8, 0.4) !important; }
+
+.dark .text-rose-600 { color: #fb7185 !important; }
+.dark .text-lime-600 { color: #a3e635 !important; }
+.dark .text-lime-700 { color: #bef264 !important; }
+.dark .text-yellow-600 { color: #fde047 !important; }
+.dark .text-yellow-700 { color: #fef08a !important; }
+.dark .text-indigo-600 { color: #a5b4fc !important; }
+.dark .text-sky-600 { color: #7dd3fc !important; }
+.dark .text-purple-600 { color: #d8b4fe !important; }
+.dark .text-cyan-600 { color: #67e8f9 !important; }
+.dark .text-orange-600 { color: #ffb74d !important; }
+.dark .text-yellow-500 { color: #fde047 !important; }
+
+/* Custom section overrides for dark mode contrast */
+.dark #profil .bg-gradient-to-br {
+    background-image: linear-gradient(to bottom right, rgba(31, 41, 55, 0.8), rgba(17, 24, 39, 0.8)) !important;
+    border-color: rgba(55, 65, 81, 0.5) !important;
+}
+
+/* Hover & Focus overrides for dark mode visibility */
+.dark .hover\:text-primary:hover {
+    color: #60a5fa !important;
+}
+
+.dark .focus\:ring-primary:focus {
+    --tw-ring-color: #60a5fa !important;
+}
+
+.dark input[type="checkbox"] {
+    background-color: #1f2937 !important;
+    border-color: #4b5563 !important;
+}
+
+/* Specific border overrides for colored highlight cards */
+.dark .border-red-100 { border-color: rgba(239, 68, 68, 0.3) !important; }
+.dark .border-green-100 { border-color: rgba(16, 185, 129, 0.3) !important; }
+.dark .border-blue-100 { border-color: rgba(59, 130, 246, 0.3) !important; }
+.dark .border-purple-100 { border-color: rgba(139, 92, 246, 0.3) !important; }
+
+/* Icon color overrides for highlighting items in dark mode */
+.dark .text-purple-500 { color: #c084fc !important; }
+
+/* Facilities Cards - Visible Padding & Boundaries */
+#fasilitas .grid > div {
+    background-color: rgba(255, 255, 255, 0.45);
+    border: 1px solid rgba(229, 231, 235, 0.6);
+    padding: 1.25rem !important;
+    border-radius: 1rem;
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#fasilitas .grid > div:hover {
+    background-color: rgba(255, 255, 255, 0.95);
+    border-color: rgba(37, 99, 235, 0.3);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+}
+
+/* Facilities Cards Dark Mode Overrides */
+.dark #fasilitas .grid > div {
+    background-color: rgba(31, 41, 55, 0.4) !important;
+    border-color: rgba(55, 65, 81, 0.4) !important;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+}
+
+.dark #fasilitas .grid > div:hover {
+    background-color: rgba(31, 41, 55, 0.8) !important;
+    border-color: rgba(96, 165, 250, 0.4) !important;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.4);
+}
+
+/* Emerald badge overrides for dark mode */
+.dark .bg-emerald-100 {
+    background-color: rgba(16, 185, 129, 0.2) !important;
+    border-color: rgba(16, 185, 129, 0.4) !important;
+}
+.dark .text-emerald-800 {
+    color: #34d399 !important;
+}

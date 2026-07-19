@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Website Resmi SDN Candimulyo 01</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Fredoka:wght@400;600&display=swap"
+        rel="stylesheet">
+
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2563EB', // Blue
+                        secondary: '#F59E0B', // Amber/Yellow
+                        accent: '#10B981', // Emerald/Green
+                        'school-bg': '#F3F4F6',
+                    },
+                    screens: {
+                        'xs': '475px', // Tambahan breakpoint untuk HP kecil
+                    }
+                }
+            }
+        }
+    </script>
+    <script>
+        // Prevent dark theme flash
+        if (localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+    </script>
+</head>
+
+<body class="bg-slate-50 dark:bg-gray-950 text-gray-800 dark:text-gray-100 antialiased selection:bg-yellow-200 selection:text-yellow-900 transition-colors duration-300">
+
+    <!-- Animated Bubbles Background -->
+    <div class="bubbles-container pointer-events-none fixed inset-0 z-0 overflow-hidden">
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="bg-white shadow-md fixed w-full z-50 top-0 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 md:h-20 items-center">
+                <!-- Logo & Brand -->
+                <div class="flex items-center gap-2 md:gap-3 flex-shrink-0">
+                    <div
+                        class="w-8 h-8 md:w-10 md:h-10 bg-primary rounded-full flex items-center justify-center text-white font-bold text-base md:text-xl">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="leading-tight">
+                        <span class="block text-lg md:text-xl font-bold brand-font text-primary">SDN CANDIMULYO 01</span>
+                        <span class="text-[10px] md:text-xs text-gray-500 font-semibold tracking-wider">Portal Resmi & Pengaduan</span>
+                    </div>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden lg:flex space-x-6 xl:space-x-8 items-center">
+                    <a href="#beranda"
+                        class="text-gray-600 hover:text-primary font-semibold transition text-sm xl:text-base">Beranda</a>
+                    <a href="#profil"
+                        class="text-gray-600 hover:text-primary font-semibold transition text-sm xl:text-base">Profil</a>
+                    <a href="#guru"
+                        class="text-gray-600 hover:text-primary font-semibold transition text-sm xl:text-base">Guru &
+                        Staf</a>
+                    <a href="#prestasi"
+                        class="text-gray-600 hover:text-primary font-semibold transition text-sm xl:text-base">Prestasi</a>
+                    <a href="#fasilitas"
+                        class="text-gray-600 hover:text-primary font-semibold transition text-sm xl:text-base">Fasilitas</a>
+                    <a href="#pengaduan"
+                        class="text-gray-600 hover:text-primary font-semibold transition text-sm xl:text-base">Pengaduan</a>
+                    
+                    <!-- Dark Mode Toggle Button (Desktop) -->
+                    <button id="dark-mode-toggle-desktop" onclick="toggleDarkMode()"
+                        class="text-gray-600 hover:text-primary dark:text-gray-300 dark:hover:text-yellow-400 focus:outline-none transition p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800"
+                        aria-label="Toggle Dark Mode">
+                        <i class="fas fa-moon text-xl"></i>
+                    </button>
+
+                    <button onclick="openComplaintModal()"
+                        class="bg-secondary hover:bg-yellow-500 text-white px-5 py-2 rounded-full font-bold transition shadow-lg transform hover:scale-105 cursor-pointer text-sm xl:text-base">
+                        Kirim Pengaduan
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button & Theme Toggle -->
+                <div class="lg:hidden flex items-center gap-1">
+                    <button id="dark-mode-toggle-mobile" onclick="toggleDarkMode()"
+                        class="p-2 text-gray-600 hover:text-primary focus:outline-none transition rounded-lg hover:bg-gray-100"
+                        aria-label="Toggle Dark Mode">
+                        <i class="fas fa-moon text-xl md:text-2xl"></i>
+                    </button>
+                    <button id="mobile-menu-btn"
+                        class="p-2 text-gray-600 hover:text-primary focus:outline-none transition rounded-lg hover:bg-gray-100">
+                        <i class="fas fa-bars text-xl md:text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="lg:hidden bg-white border-t border-gray-100 shadow-xl absolute w-full z-40">
+            <div class="px-2 pt-2 pb-4 space-y-1">
+                <a href="#beranda"
+                    class="block py-3 px-4 text-base font-semibold text-gray-700 hover:bg-gray-50 rounded-lg">Beranda</a>
+                <a href="#profil"
+                    class="block py-3 px-4 text-base font-semibold text-gray-700 hover:bg-gray-50 rounded-lg">Profil</a>
+                <a href="#guru"
+                    class="block py-3 px-4 text-base font-semibold text-gray-700 hover:bg-gray-50 rounded-lg">Guru &
+                    Staf</a>
+                <a href="#prestasi"
+                    class="block py-3 px-4 text-base font-semibold text-gray-700 hover:bg-gray-50 rounded-lg">Prestasi</a>
+                <a href="#fasilitas"
+                    class="block py-3 px-4 text-base font-semibold text-gray-700 hover:bg-gray-50 rounded-lg">Fasilitas
+                    & Ekstra</a>
+                <a href="#pengaduan"
+                    class="block py-3 px-4 text-base font-semibold text-gray-700 hover:bg-gray-50 rounded-lg">Pengaduan</a>
+                <button onclick="openComplaintModal()"
+                    class="w-full text-left py-3 px-4 text-base font-bold text-secondary bg-yellow-50 hover:bg-yellow-100 rounded-lg mt-2 flex items-center gap-2">
+                    <i class="fas fa-comments"></i> Kirim Pengaduan
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="beranda"
+        class="pt-24 md:pt-32 pb-12 md:pb-20 bg-gradient-to-br from-blue-50 via-white to-blue-100 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-4xl mx-auto animate-on-scroll">
+                <div class="flex flex-wrap justify-center gap-2 mb-4">
+                    <span class="inline-block py-1 px-3 rounded-full bg-blue-100 text-primary text-xs md:text-sm font-bold border border-blue-200 shadow-sm">
+                        SDN CANDIMULYO 01
+                    </span>
+                    <span class="inline-block py-1 px-3 rounded-full bg-emerald-100 text-emerald-800 text-xs md:text-sm font-bold border border-emerald-200 shadow-sm">
+                        Tahun Ajaran 2026/2027
+                    </span>
+                </div>
+                <h1
+                    class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-gray-900 mb-4 md:mb-6 leading-tight">
+                    Pilihan Tepat Untuk <br class="hidden sm:block">
+                    <span class="text-primary">Putra-Putri Anda</span>
+                </h1>
+                <p class="text-base sm:text-lg text-gray-600 mb-6 md:mb-8 leading-relaxed max-w-2xl mx-auto">
+                    SDN Candimulyo 01 berkomitmen mencetak peserta didik cerdas, berkarakter, berprestasi, dan siap
+                    menghadapi masa depan dengan dukungan guru profesional dan inovasi.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center gap-3 sm:gap-4 px-4 sm:px-0">
+                    <!-- Tombol Kirim Pengaduan -->
+                    <button onclick="openComplaintModal()"
+                        class="w-full sm:w-auto px-6 py-3 md:px-8 md:py-4 bg-primary text-white font-bold rounded-full shadow-lg hover:bg-blue-700 transition transform hover:-translate-y-1 cursor-pointer text-sm md:text-base">
+                        <i class="fas fa-comments mr-2"></i> Kirim Pengaduan
+                    </button>
+                    <!-- Tombol Prestasi -->
+                    <a href="#prestasi"
+                        class="w-full sm:w-auto px-6 py-3 md:px-8 md:py-4 bg-white text-secondary border-2 border-secondary font-bold rounded-full hover:bg-yellow-50 transition flex items-center justify-center shadow-sm text-sm md:text-base">
+                        <i class="fas fa-trophy mr-2"></i> Prestasi
+                    </a>
+                </div>
+            </div>
+
+            <!-- Floating Highlights (Responsive Grid) -->
+            <div class="mt-12 md:mt-16 grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 text-center px-2">
+                <div onclick="openHighlightModal('berprestasi')"
+                    class="bg-red-50 p-3 md:p-4 rounded-xl shadow-sm border border-red-100 card-hover animate-on-scroll cursor-pointer transition hover:shadow-lg">
+                    <i class="fas fa-star text-red-500 text-2xl md:text-3xl mb-2"></i>
+                    <h3 class="font-bold text-gray-800 text-sm md:text-base">Berprestasi</h3>
+                </div>
+                <div onclick="openHighlightModal('guru')"
+                    class="bg-green-50 p-3 md:p-4 rounded-xl shadow-sm border border-green-100 card-hover animate-on-scroll cursor-pointer transition hover:shadow-lg"
+                    style="transition-delay: 100ms;">
+                    <i class="fas fa-chalkboard-teacher text-green-500 text-2xl md:text-3xl mb-2"></i>
+                    <h3 class="font-bold text-gray-800 text-sm md:text-base">Guru Profesional</h3>
+                </div>
+                <div onclick="openHighlightModal('aman')"
+                    class="bg-blue-50 p-3 md:p-4 rounded-xl shadow-sm border border-blue-100 card-hover animate-on-scroll cursor-pointer transition hover:shadow-lg"
+                    style="transition-delay: 200ms;">
+                    <i class="fas fa-shield-alt text-blue-500 text-2xl md:text-3xl mb-2"></i>
+                    <h3 class="font-bold text-gray-800 text-sm md:text-base">Aman & Nyaman</h3>
+                </div>
+                <div onclick="openHighlightModal('inovatif')"
+                    class="bg-purple-50 p-3 md:p-4 rounded-xl shadow-sm border border-purple-100 card-hover animate-on-scroll cursor-pointer transition hover:shadow-lg"
+                    style="transition-delay: 300ms;">
+                    <i class="fas fa-lightbulb text-purple-500 text-2xl md:text-3xl mb-2"></i>
+                    <h3 class="font-bold text-gray-800 text-sm md:text-base">Inovatif</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Profil Section -->
+    <section id="profil" class="py-12 md:py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <!-- Profil Sekolah Description -->
+            <div class="text-center max-w-4xl mx-auto mb-12 md:mb-20 animate-on-scroll">
+
+                <!-- Akreditasi Badge (Diperbesar) -->
+                <div class="mb-4 flex justify-center flex-col items-center">
+                    <img src="https://iili.io/fk9eyl9.png" alt="Akreditasi B"
+                        class="h-24 md:h-32 lg:h-40 drop-shadow-md hover:scale-110 transition-transform duration-300"
+                        title="Terakreditasi B">
+                </div>
+
+                <!-- Judul Profil -->
+                <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-6 md:mb-8">Profil SDN Candimulyo 01</h2>
+
+                <div
+                    class="bg-gradient-to-br from-blue-50 to-white rounded-2xl md:rounded-3xl p-6 md:p-10 border border-blue-100 shadow-sm relative">
+                    <i
+                        class="fas fa-quote-left text-blue-100 absolute top-4 left-4 md:top-6 md:left-6 text-3xl md:text-5xl"></i>
+                    <p class="text-base md:text-xl text-gray-700 leading-relaxed relative z-10 font-medium italic">
+                        "Pembelajaran inovatif, kolaboratif, kreatif, terbimbing, dan menyenangkan adalah harmoni ide
+                        cemerlang, kerjasama aktif, kreativitas, dan bimbingan. Ini adalah petualangan inspiratif untuk
+                        memperkaya pengetahuan, mendorong eksplorasi, dan mencapai pemahaman mendalam. Setiap momen
+                        pembelajaran menjadi peluang berharga untuk tumbuh dan berkembang."
+                    </p>
+                    <i
+                        class="fas fa-quote-right text-blue-100 absolute bottom-4 right-4 md:bottom-6 md:right-6 text-3xl md:text-5xl"></i>
+                </div>
+            </div>
+
+            <!-- Header Guru -->
+            <div id="guru" class="text-center mb-10 md:mb-16 animate-on-scroll scroll-mt-24">
+                <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-3 md:mb-4">Guru & Staf Pengajar</h2>
+                <div class="w-16 md:w-20 h-1 bg-secondary mx-auto rounded-full mb-3 md:mb-4"></div>
+                <p class="text-gray-500 text-xs md:text-sm">Klik pada kartu nama untuk melihat detail</p>
+            </div>
+
+            <!-- Grid Guru (Responsive) -->
+            <div class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-6">
+                <!-- Kepala Sekolah -->
+                <div
+                    class="col-span-2 sm:col-span-2 md:col-span-3 lg:col-span-4 flex justify-center mb-4 md:mb-8 animate-on-scroll">
+                    <div onclick="openModal(this)" data-nama="JUMADI, S.Pd.SD" data-nip="197104081998071001"
+                        data-jabatan="Kepala Sekolah" data-wa="6281335283559" data-foto="avatar_pak_guru.png"
+                        data-quote="Pendidikan bukan sekadar mengisi wadah, tetapi menyalakan api keingintahuan dan karakter mulia."
+                        class="bg-blue-100 p-6 rounded-2xl text-center border-2 border-blue-200 max-w-sm w-full card-hover">
+                        <div
+                            class="w-20 h-20 md:w-24 md:h-24 bg-white rounded-full mx-auto mb-4 flex items-center justify-center overflow-hidden border border-gray-100 shadow-inner">
+                            <img src="avatar_pak_guru.png" alt="Pak Jumadi" class="w-full h-full object-cover">
+                        </div>
+                        <h3 class="text-lg md:text-xl font-bold text-gray-900">Pak Jumadi</h3>
+                        <p class="text-primary font-semibold text-sm md:text-base">Kepala Sekolah</p>
+                    </div>
+                </div>
+
+                <!-- Guru List Loop - Menggunakan div standard yang responsive -->
+                <!-- Guru Kelas 1 -->
+                <div onclick="openModal(this)" data-nama="RULY PEBRUANTI, S.Pd" data-nip="197802232022212009" data-jabatan="Guru Kelas 1"
+                    data-wa="6282143461080" data-foto="avatar_ibu_guru.png"
+                    data-quote="Setiap langkah kecil anak adalah lompatan besar bagi masa depan mereka."
+                    class="bg-pink-50 p-5 md:p-6 rounded-xl border border-pink-100 shadow-sm text-center card-hover animate-on-scroll">
+                    <div
+                        class="w-14 h-14 md:w-16 md:h-16 bg-white rounded-full mx-auto mb-3 flex items-center justify-center overflow-hidden border border-gray-100 shadow-sm">
+                        <img src="avatar_ibu_guru.png" alt="Ibu Ruly" class="w-full h-full object-cover">
+                    </div>
+                    <h4 class="font-bold text-base md:text-lg text-gray-800">Ibu Ruly</h4>
+                    <p class="text-pink-600 font-medium text-sm">Guru Kelas 1</p>
+                </div>
+
+                <!-- GURU KELAS 2 -->
+                <div onclick="openModal(this)" data-nama="PENNY INDAH ARIANI, S.Pd" data-nip="199009152023212014"
+                    data-jabatan="Guru Kelas 2" data-wa="6285331199930" data-foto="avatar_ibu_guru.png"
+                    data-quote="Membaca adalah jendela dunia. Mari kita buka jendela itu lebar-lebar."
+                    class="bg-cyan-50 p-5 md:p-6 rounded-xl border border-cyan-100 shadow-sm text-center card-hover animate-on-scroll">
+                    <div
+                        class="w-14 h-14 md:w-16 md:h-16 bg-white rounded-full mx-auto mb-3 flex items-center justify-center overflow-hidden border border-gray-100 shadow-sm">
+                        <img src="avatar_ibu_guru.png" alt="Ibu Penny" class="w-full h-full object-cover">
+                    </div>
+                    <h4 class="font-bold text-base md:text-lg text-gray-800">Ibu Penny</h4>
+                    <p class="text-cyan-600 font-medium text-sm">Guru Kelas 2</p>
+                </div>
+
+                <!-- GURU KELAS 3 -->
+                <div onclick="openModal(this)" data-nama="M. KHOIRUL ANANG, S.Pd., M.Pd" data-nip="198701042023211003"
+                    data-jabatan="Guru Kelas 3" data-wa="6285746917448" data-foto="avatar_pak_guru.png"
+                    data-quote="Menanamkan benih karakter sejak dini agar tumbuh menjadi pribadi yang tangguh."
+                    class="bg-purple-50 p-5 md:p-6 rounded-xl border border-purple-100 shadow-sm text-center card-hover animate-on-scroll">
+                    <div
+                        class="w-14 h-14 md:w-16 md:h-16 bg-white rounded-full mx-auto mb-3 flex items-center justify-center overflow-hidden border border-gray-100 shadow-sm">
+                        <img src="avatar_pak_guru.png" alt="Pak Anang" class="w-full h-full object-cover">
+                    </div>
+                    <h4 class="font-bold text-base md:text-lg text-gray-800">Pak Anang</h4>
+                    <p class="text-purple-600 font-medium text-sm">Guru Kelas 3</p>
+                </div>
+
+                <!-- GURU KELAS 4 -->
+                <div onclick="openModal(this)" data-nama="FUDAK WINDUKO, S.H., M.Pd." data-nip="198603092022211012"
+                    data-jabatan="Guru Kelas 4" data-wa="6282266452216" data-foto="avatar_pak_guru.png"
+                    data-quote="Disiplin dan tanggung jawab adalah kunci utama menuju gerbang kesuksesan."
+                    class="bg-orange-50 p-5 md:p-6 rounded-xl border border-orange-100 shadow-sm text-center card-hover animate-on-scroll">
+                    <div
+                        class="w-14 h-14 md:w-16 md:h-16 bg-white rounded-full mx-auto mb-3 flex items-center justify-center overflow-hidden border border-gray-100 shadow-sm">
+                        <img src="avatar_pak_guru.png" alt="Pak Windu" class="w-full h-full object-cover">
+                    </div>
+                    <h4 class="font-bold text-base md:text-lg text-gray-800">Pak Windu</h4>
+                    <p class="text-orange-600 font-medium text-sm">Guru Kelas 4</p>
+                </div>
+
+                <!-- GURU KELAS 5 -->
+                <div onclick="openModal(this)" data-nama="MAHADDIN ARDHINUGROHO, S.Pd" data-nip="198705072023211006"
+                    data-jabatan="Guru Kelas 5" data-wa="62881036085086" data-foto="avatar_pak_guru.png"
+                    data-quote="Berani mencoba hal baru dan berinovasi adalah ciri siswa berprestasi."
+                    class="bg-emerald-50 p-5 md:p-6 rounded-xl border border-emerald-100 shadow-sm text-center card-hover animate-on-scroll">
+                    <div
+                        class="w-14 h-14 md:w-16 md:h-16 bg-white rounded-full mx-auto mb-3 flex items-center justify-center overflow-hidden border border-gray-100 shadow-sm">
+                        <img src="avatar_pak_guru.png" alt="Pak Mahaddin" class="w-full h-full object-cover">
+                    </div>
+                    <h4 class="font-bold text-base md:text-lg text-gray-800">Pak Mahaddin</h4>
+                    <p class="text-emerald-600 font-medium text-sm">Guru Kelas 5</p>
+                </div>
+
+                <!-- GURU KELAS 6 -->
+                <div onclick="openModal(this)" data-nama="JUMIATI, S.Pd" data-nip="197004022006042006"
+                    data-jabatan="Guru Kelas 6" data-wa="6285736159505" data-foto="avatar_ibu_guru.png"
+                    data-quote="Persiapkan dirimu hari ini sebaik mungkin untuk masa depan."
+                    class="bg-rose-50 p-5 md:p-6 rounded-xl border border-rose-100 shadow-sm text-center card-hover animate-on-scroll">
+                    <div
+                        class="w-14 h-14 md:w-16 md:h-16 bg-white rounded-full mx-auto mb-3 flex items-center justify-center overflow-hidden border border-gray-100 shadow-sm">
+                        <img src="avatar_ibu_guru.png" alt="Ibu Jumiati" class="w-full h-full object-cover">
+                    </div>
+                    <h4 class="font-bold text-base md:text-lg text-gray-800">Ibu Jumiati</h4>
+                    <p class="text-rose-600 font-medium text-sm">Guru Kelas 6</p>
+                </div>
+
+                <!-- GURU AGAMA -->
+                <div onclick="openModal(this)" data-nama="ELMI MUAWANAH, S.Pd.I" data-nip="198402052023212011"
+                    data-jabatan="Guru Agama" data-wa="6285711402790" data-foto="avatar_ibu_guru.png"
+                    data-quote="Ilmu tanpa agama buta, agama tanpa ilmu lumpuh."
+                    class="bg-lime-50 p-5 md:p-6 rounded-xl border border-lime-100 shadow-sm text-center card-hover animate-on-scroll">
+                    <div
+                        class="w-14 h-14 md:w-16 md:h-16 bg-white rounded-full mx-auto mb-3 flex items-center justify-center overflow-hidden border border-gray-100 shadow-sm">
+                        <img src="avatar_ibu_guru.png" alt="Ibu Elmi" class="w-full h-full object-cover">
+                    </div>
+                    <h4 class="font-bold text-base md:text-lg text-gray-800">Ibu Elmi</h4>
+                    <p class="text-lime-700 font-medium text-sm">Pend. Agama Islam</p>
+                </div>
+
+                <!-- GURU OLAHRAGA -->
+                <div onclick="openModal(this)" data-nama="SUYAHMIN, S.Pd" data-nip="196707192002121001"
+                    data-jabatan="Guru Olah Raga" data-wa="6282234141850" data-foto="avatar_pak_guru.png"
+                    data-quote="Di dalam tubuh yang sehat terdapat jiwa yang kuat."
+                    class="bg-yellow-50 p-5 md:p-6 rounded-xl border border-yellow-100 shadow-sm text-center card-hover animate-on-scroll">
+                    <div
+                        class="w-14 h-14 md:w-16 md:h-16 bg-white rounded-full mx-auto mb-3 flex items-center justify-center overflow-hidden border border-gray-100 shadow-sm">
+                        <img src="avatar_pak_guru.png" alt="Pak Suyahmin" class="w-full h-full object-cover">
+                    </div>
+                    <h4 class="font-bold text-base md:text-lg text-gray-800">Pak Suyahmin</h4>
+                    <p class="text-yellow-700 font-medium text-sm">Pendidikan Olahraga</p>
+                </div>
+            </div>
+
+            <!-- Staff (Centered & Responsive) -->
+            <div class="flex flex-wrap justify-center gap-4 md:gap-6 mt-6">
+                <!-- OPERATOR SEKOLAH -->
+                <div onclick="openModal(this)" data-nama="MUSHTHOFA" data-nip="198210072025211009"
+                    data-jabatan="Operator Sekolah" data-wa="6285730945687" data-foto="avatar_pak_guru.png"
+                    data-quote="Melayani dengan hati, memastikan data akurat."
+                    class="w-full sm:w-64 bg-indigo-50 p-5 md:p-6 rounded-xl border border-indigo-100 shadow-sm text-center card-hover animate-on-scroll">
+                    <div
+                        class="w-14 h-14 md:w-16 md:h-16 bg-white rounded-full mx-auto mb-3 flex items-center justify-center overflow-hidden border border-gray-100 shadow-sm">
+                        <img src="avatar_pak_guru.png" alt="Pak Mushthofa" class="w-full h-full object-cover">
+                    </div>
+                    <h4 class="font-bold text-base md:text-lg text-gray-800">Pak Mushthofa</h4>
+                    <p class="text-indigo-600 font-medium text-sm">Operator Sekolah</p>
+                </div>
+                <!-- PENJAGA SEKOLAH -->
+                <div onclick="openModal(this)" data-nama="ARIES PURNOMO" data-nip="198105142025211082" data-jabatan="Penjaga Sekolah"
+                    data-wa="6285259858410" data-foto="avatar_pak_guru.png"
+                    data-quote="Keamanan dan kebersihan prioritas utama."
+                    class="w-full sm:w-64 bg-sky-50 p-5 md:p-6 rounded-xl border border-sky-100 shadow-sm text-center card-hover animate-on-scroll">
+                    <div
+                        class="w-14 h-14 md:w-16 md:h-16 bg-white rounded-full mx-auto mb-3 flex items-center justify-center overflow-hidden border border-gray-100 shadow-sm">
+                        <img src="avatar_pak_guru.png" alt="Pak Aries" class="w-full h-full object-cover">
+                    </div>
+                    <h4 class="font-bold text-base md:text-lg text-gray-800">Pak Aries</h4>
+                    <p class="text-sky-600 font-medium text-sm">Penjaga Sekolah</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Prestasi Section -->
+    <section id="prestasi" class="py-12 md:py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="grid md:grid-cols-2 gap-8 md:gap-12">
+                <!-- Prestasi Guru -->
+                <div class="animate-on-scroll">
+                    <div class="flex items-center gap-3 mb-4 md:mb-6">
+                        <i class="fas fa-medal text-3xl md:text-4xl text-secondary"></i>
+                        <h2 class="text-2xl md:text-3xl font-bold text-gray-900">Prestasi Guru</h2>
+                    </div>
+                    <div
+                        class="bg-white p-4 md:p-6 rounded-2xl shadow-lg border-l-4 border-secondary space-y-3 md:space-y-4">
+                        <p class="text-xs text-gray-400 italic mb-2">Klik pada prestasi untuk melihat foto dokumentasi.
+                        </p>
+
+                        <!-- List Prestasi (Responsive Padding) -->
+                        <div onclick="openAchievementModal(this)"
+                            data-judul="Juara 1 Lomba Inovasi Pembelajaran Berbasis Teknologi"
+                            data-sub="Tingkat Kabupaten Madiun"
+                            data-foto="https://images2.imgbox.com/62/d6/Kc6pCc5G_o.png,https://images2.imgbox.com/15/5c/JaFwoSR5_o.png,https://images2.imgbox.com/a9/10/70PvfsEH_o.jpg,https://images2.imgbox.com/3f/b7/kOUixcd2_o.jpg,https://images2.imgbox.com/c6/c9/gtUvoBJR_o.jpg,https://images2.imgbox.com/53/e1/2T3lIu3J_o.jpg,https://images2.imgbox.com/85/fd/ZPKhufqZ_o.jpg,https://images2.imgbox.com/17/03/syF9v3jm_o.jpg,https://images2.imgbox.com/39/7d/YOxMsYIr_o.jpg"
+                            data-desc="Dokumentasi penyerahan piala Juara 1 Lomba Inovasi Pembelajaran Berbasis Teknologi tingkat Kabupaten Madiun."
+                            class="flex gap-3 md:gap-4 items-start p-3 rounded-lg bg-orange-50 hover:bg-orange-100 cursor-pointer transition group border border-orange-100">
+                            <div class="bg-white p-2 rounded-lg text-orange-500 shadow-sm flex-shrink-0"><i
+                                    class="fas fa-trophy"></i></div>
+                            <div>
+                                <h4 class="font-bold text-sm md:text-lg text-gray-800">Juara 1 Lomba Inovasi
+                                    Pembelajaran Berbasis Teknologi</h4>
+                                <p class="text-orange-600 text-xs md:text-sm">Tingkat Kabupaten Madiun</p>
+                            </div>
+                        </div>
+
+                        <div onclick="openAchievementModal(this)"
+                            data-judul="Juara 5 Lomba Inovasi Pembelajaran Berbasis Digital"
+                            data-sub="Tingkat Provinsi Jawa Timur"
+                            data-foto="https://images2.imgbox.com/66/81/CSaikomi_o.png,https://images2.imgbox.com/e6/2b/gfBfbzht_o.png"
+                            data-desc="Dokumentasi Juara 5 Lomba Inovasi Pembelajaran Berbasis Digital Tingkat Provinsi Jawa Timur."
+                            class="flex gap-3 md:gap-4 items-start p-3 rounded-lg bg-yellow-50 hover:bg-yellow-100 cursor-pointer transition group border border-yellow-100">
+                            <div class="bg-white p-2 rounded-lg text-yellow-500 shadow-sm flex-shrink-0"><i
+                                    class="fas fa-award"></i></div>
+                            <div>
+                                <h4 class="font-bold text-sm md:text-lg text-gray-800">Juara 5 Lomba Inovasi
+                                    Pembelajaran Berbasis Digital</h4>
+                                <p class="text-yellow-600 text-xs md:text-sm">Tingkat Provinsi Jawa Timur</p>
+                            </div>
+                        </div>
+
+                        <div onclick="openAchievementModal(this)" data-judul="5 Besar Guru Inovatif"
+                            data-sub="Jawa Timur"
+                            data-foto="https://images2.imgbox.com/39/45/PdxUzLJK_o.png,https://images2.imgbox.com/42/9e/GHDMz9Qt_o.png,https://images2.imgbox.com/fc/e1/nLt5BZyl_o.png,https://images2.imgbox.com/12/ae/zBYLAghq_o.jpg,https://images2.imgbox.com/52/62/XdfDu0Y5_o.jpg,https://images2.imgbox.com/6c/7f/GUT4Inau_o.jpg,https://images2.imgbox.com/ee/3e/qpuSNYJC_o.jpg,https://images2.imgbox.com/15/e6/5EIDuaQi_o.jpg,https://images2.imgbox.com/bf/92/WFRx95f3_o.jpg,https://images2.imgbox.com/fd/3a/2JbMALrL_o.jpg,https://images2.imgbox.com/b6/54/vRaSWY79_o.jpg"
+                            data-desc="Dokumentasi Guru Inovatif."
+                            class="flex gap-3 md:gap-4 items-start p-3 rounded-lg bg-blue-50 hover:bg-blue-100 cursor-pointer transition group border border-blue-100">
+                            <div class="bg-white p-2 rounded-lg text-blue-500 shadow-sm flex-shrink-0"><i
+                                    class="fas fa-star"></i></div>
+                            <div>
+                                <h4 class="font-bold text-sm md:text-lg text-gray-800">5 Besar Guru Inovatif</h4>
+                                <p class="text-blue-600 text-xs md:text-sm">Provinsi Jawa Timur</p>
+                            </div>
+                        </div>
+
+                        <div onclick="openAchievementModal(this)" data-judul="10 Besar Guru Inovasi Digital Terbaik"
+                            data-sub="se-Provinsi Jawa Timur"
+                            data-foto="https://images2.imgbox.com/d5/ed/ZaMKSvU1_o.png"
+                            data-desc="Dokumentasi 10 Besar Guru dengan Inovasi Pembelajaran Digital Terbaik se-Provinsi Jawa Timur."
+                            class="flex gap-3 md:gap-4 items-start p-3 rounded-lg bg-indigo-50 hover:bg-indigo-100 cursor-pointer transition group border border-indigo-100">
+                            <div class="bg-white p-2 rounded-lg text-indigo-500 shadow-sm flex-shrink-0"><i
+                                    class="fas fa-star"></i></div>
+                            <div>
+                                <h4 class="font-bold text-sm md:text-lg text-gray-800">10 Besar Guru Inovasi Digital
+                                    Terbaik</h4>
+                                <p class="text-indigo-600 text-xs md:text-sm">se-Provinsi Jawa Timur</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Prestasi Siswa (UPDATED SLIDER) -->
+                <div class="animate-on-scroll" style="transition-delay: 200ms;">
+                    <div class="flex items-center gap-3 mb-4 md:mb-6">
+                        <i class="fas fa-users-viewfinder text-3xl md:text-4xl text-primary"></i>
+                        <h2 class="text-2xl md:text-3xl font-bold text-gray-900">Prestasi Siswa</h2>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3 md:gap-4">
+                        <div onclick="openAchievementModal(this)" data-judul="Juara Karate" data-sub="Olahraga"
+                            data-foto="ach_karate.png"
+                            data-desc="Tim Karate SDN Candimulyo 01 memborong piala pada kejuaraan tingkat kota."
+                            class="bg-red-50 p-3 md:p-4 rounded-xl shadow-sm border border-red-100 flex flex-col items-center text-center card-hover cursor-pointer hover:bg-red-100 transition">
+                            <i class="fas fa-user-ninja text-2xl text-red-500 mb-2"></i>
+                            <span class="font-semibold text-gray-800 text-sm md:text-base">Juara Karate</span>
+                        </div>
+
+                        <!-- UPDATED FOTO POLISI CILIK -->
+                        <div onclick="openAchievementModal(this)" data-judul="Juara Polisi Cilik" data-sub="Ketangkasan"
+                            data-foto="ach_polisi_cilik.png"
+                            data-desc="Penampilan memukau Polisi Cilik (Pocil) SDN Candimulyo 01."
+                            class="bg-blue-50 p-3 md:p-4 rounded-xl shadow-sm border border-blue-100 flex flex-col items-center text-center card-hover cursor-pointer hover:bg-blue-100 transition">
+                            <i class="fas fa-user-secret text-2xl text-blue-800 mb-2"></i>
+                            <span class="font-semibold text-gray-800 text-sm md:text-base">Juara Polisi Cilik</span>
+                        </div>
+
+                        <div onclick="openAchievementModal(this)" data-judul="Juara Gerak Jalan" data-sub="HUT RI"
+                            data-foto="ach_gerak_jalan.png"
+                            data-desc="Kekompakan regu gerak jalan siswa-siswi dalam rangka HUT RI."
+                            class="bg-orange-50 p-3 md:p-4 rounded-xl shadow-sm border border-orange-100 flex flex-col items-center text-center card-hover cursor-pointer hover:bg-orange-100 transition">
+                            <i class="fas fa-person-walking text-2xl text-orange-500 mb-2"></i>
+                            <span class="font-semibold text-gray-800 text-sm md:text-base">Juara Gerak Jalan</span>
+                        </div>
+
+                        <!-- UPDATED FOTO JUARA MTQ -->
+                        <div onclick="openAchievementModal(this)" data-judul="Juara MTQ" data-sub="Keagamaan"
+                            data-foto="ach_mtq.png"
+                            data-desc="Prestasi membanggakan ananda dalam lomba Musabaqah Tilawatil Quran."
+                            class="bg-emerald-50 p-3 md:p-4 rounded-xl shadow-sm border border-emerald-100 flex flex-col items-center text-center card-hover cursor-pointer hover:bg-emerald-100 transition">
+                            <i class="fas fa-quran text-2xl text-emerald-600 mb-2"></i>
+                            <span class="font-semibold text-gray-800 text-sm md:text-base">Juara MTQ</span>
+                        </div>
+
+                        <!-- UPDATED FOTO JUARA PAI -->
+                        <div onclick="openAchievementModal(this)" data-judul="Juara PAI" data-sub="Keagamaan"
+                            data-foto="ach_pai.png"
+                            data-desc="Juara umum lomba cerdas cermat Pendidikan Agama Islam."
+                            class="bg-green-50 p-3 md:p-4 rounded-xl shadow-sm border border-green-100 flex flex-col items-center text-center card-hover cursor-pointer hover:bg-green-100 transition">
+                            <i class="fas fa-mosque text-2xl text-green-500 mb-2"></i>
+                            <span class="font-semibold text-gray-800 text-sm md:text-base">Juara PAI</span>
+                        </div>
+
+                        <div onclick="openAchievementModal(this)" data-judul="Juara Lari & Permainan Tradisional" data-sub="Atletik & Budaya"
+                            data-foto="ach_lari.png"
+                            data-desc="Kecepatan dan ketangkasan siswa dalam kejuaraan atletik cabang lari serta prestasi dalam permainan tradisional."
+                            class="bg-cyan-50 p-3 md:p-4 rounded-xl shadow-sm border border-cyan-100 flex flex-col items-center text-center card-hover cursor-pointer hover:bg-cyan-100 transition">
+                            <i class="fas fa-running text-2xl text-cyan-500 mb-2"></i>
+                            <span class="font-semibold text-gray-800 text-sm md:text-base">Juara Lari & Permainan
+                                Tradisional</span>
+                        </div>
+
+                        <!-- REMOVED col-span-2 from Tari to fit Puisi next to it -->
+                        <div onclick="openAchievementModal(this)" data-judul="Juara Tari" data-sub="Seni"
+                            data-foto="ach_tari.png"
+                            data-desc="Penampilan seni tari tradisional yang memukau dan melestarikan budaya bangsa."
+                            class="bg-pink-50 p-3 md:p-4 rounded-xl shadow-sm border border-pink-100 flex flex-col items-center text-center card-hover cursor-pointer hover:bg-pink-100 transition">
+                            <i class="fas fa-theater-masks text-2xl text-pink-500 mb-2"></i>
+                            <span class="font-semibold text-gray-800 text-sm md:text-base">Juara Tari</span>
+                        </div>
+
+                        <!-- NEW ITEM: Juara Puisi -->
+                        <div onclick="openAchievementModal(this)" data-judul="Juara Puisi" data-sub="Sastra"
+                            data-foto="ach_puisi.png"
+                            data-desc="Prestasi membanggakan dalam lomba baca dan cipta puisi tingkat kecamatan."
+                            class="bg-purple-50 p-3 md:p-4 rounded-xl shadow-sm border border-purple-100 flex flex-col items-center text-center card-hover cursor-pointer hover:bg-purple-100 transition">
+                            <i class="fas fa-feather-alt text-2xl text-purple-600 mb-2"></i>
+                            <span class="font-semibold text-gray-800 text-sm md:text-base">Juara Puisi</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Kegiatan Sekolah Section (BARU) -->
+    <section id="kegiatan" class="py-12 md:py-20 bg-white border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10 md:mb-16 animate-on-scroll">
+                <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-4">Kegiatan Sekolah</h2>
+                <div class="w-16 md:w-20 h-1 bg-secondary mx-auto rounded-full mb-6"></div>
+                <p class="text-gray-500 text-sm md:text-base max-w-2xl mx-auto mb-8">
+                    Beragam aktivitas seru dan mendidik untuk mengembangkan potensi siswa, mulai dari kegiatan akademik,
+                    seni, hingga karakter.
+                </p>
+
+                <!-- Slider Container -->
+                <div
+                    class="relative w-full max-w-6xl mx-auto h-64 md:h-96 rounded-2xl md:rounded-3xl shadow-xl overflow-hidden group">
+                    <!-- Slides -->
+                    <div id="kegiatan-slider" class="flex transition-transform duration-700 ease-in-out h-full">
+                        <!-- Slide 1: Akademik -->
+                        <div class="w-full md:w-1/2 flex-shrink-0 relative border-r border-white/20">
+                            <img src="act_belajar.png" class="w-full h-full object-cover" alt="Kegiatan Akademik">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-6 md:p-8">
+                                <div class="text-left text-white">
+                                    <span class="bg-blue-600 text-[10px] md:text-xs font-bold px-2 py-1 rounded-full mb-2 inline-block">Akademik</span>
+                                    <h3 class="text-lg md:text-xl font-bold mb-1">Kegiatan Belajar Mengajar</h3>
+                                    <p class="text-xs md:text-sm text-gray-200 line-clamp-2">Proses belajar mengajar interaktif dan menyenangkan untuk mengembangkan potensi kognitif siswa.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Slide 2: Seni & Budaya -->
+                        <div class="w-full md:w-1/2 flex-shrink-0 relative border-r border-white/20">
+                            <img src="act_seni.png" class="w-full h-full object-cover" alt="Kegiatan Seni & Budaya">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-6 md:p-8">
+                                <div class="text-left text-white">
+                                    <span class="bg-blue-600 text-[10px] md:text-xs font-bold px-2 py-1 rounded-full mb-2 inline-block">Seni & Budaya</span>
+                                    <h3 class="text-lg md:text-xl font-bold mb-1">Pentas Seni & Budaya</h3>
+                                    <p class="text-xs md:text-sm text-gray-200 line-clamp-2">Mengekspresikan kreativitas siswa melalui tari tradisional, musik daerah, dan seni kriya.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Slide 3: Kepramukaan -->
+                        <div class="w-full md:w-1/2 flex-shrink-0 relative border-r border-white/20">
+                            <img src="act_karakter.png" class="w-full h-full object-cover" alt="Kegiatan Kepramukaan">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-6 md:p-8">
+                                <div class="text-left text-white">
+                                    <span class="bg-blue-600 text-[10px] md:text-xs font-bold px-2 py-1 rounded-full mb-2 inline-block">Karakter</span>
+                                    <h3 class="text-lg md:text-xl font-bold mb-1">Kegiatan Kepramukaan</h3>
+                                    <p class="text-xs md:text-sm text-gray-200 line-clamp-2">Pendidikan kepramukaan di luar ruangan untuk membentuk mental mandiri, kerja sama, dan disiplin tinggi.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Slide 4: Keagamaan -->
+                        <div class="w-full md:w-1/2 flex-shrink-0 relative border-r border-white/20">
+                            <img src="ach_mtq.png" class="w-full h-full object-cover" alt="Kegiatan Keagamaan">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-6 md:p-8">
+                                <div class="text-left text-white">
+                                    <span class="bg-blue-600 text-[10px] md:text-xs font-bold px-2 py-1 rounded-full mb-2 inline-block">Keagamaan</span>
+                                    <h3 class="text-lg md:text-xl font-bold mb-1">Pembiasaan Keagamaan</h3>
+                                    <p class="text-xs md:text-sm text-gray-200 line-clamp-2">Kegiatan kerohanian Islam seperti membaca Al-Quran dan ibadah keagamaan rutin untuk membentuk akhlak mulia.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Slide 5: Olahraga -->
+                        <div class="w-full md:w-1/2 flex-shrink-0 relative border-r border-white/20">
+                            <img src="ach_lari.png" class="w-full h-full object-cover" alt="Kegiatan Olahraga">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-6 md:p-8">
+                                <div class="text-left text-white">
+                                    <span class="bg-blue-600 text-[10px] md:text-xs font-bold px-2 py-1 rounded-full mb-2 inline-block">Olahraga</span>
+                                    <h3 class="text-lg md:text-xl font-bold mb-1">Pendidikan Jasmani & Atletik</h3>
+                                    <p class="text-xs md:text-sm text-gray-200 line-clamp-2">Latihan fisik secara teratur dan olahraga kompetitif untuk menjaga kesehatan tubuh dan daya juang siswa.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Controls -->
+                    <button onclick="moveKegiatanSlide(-1)"
+                        class="absolute left-2 md:left-4 top-1/2 -translate-y-1/2 bg-white/20 hover:bg-white/40 text-white p-2 md:p-3 rounded-full backdrop-blur-sm transition opacity-0 group-hover:opacity-100 z-10">
+                        <i class="fas fa-chevron-left text-base md:text-xl"></i>
+                    </button>
+                    <button onclick="moveKegiatanSlide(1)"
+                        class="absolute right-2 md:right-4 top-1/2 -translate-y-1/2 bg-white/20 hover:bg-white/40 text-white p-2 md:p-3 rounded-full backdrop-blur-sm transition opacity-0 group-hover:opacity-100 z-10">
+                        <i class="fas fa-chevron-right text-base md:text-xl"></i>
+                    </button>
+
+                    <!-- Indicators (Generated via JS to handle dynamic count) -->
+                    <div id="kegiatan-indicators"
+                        class="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-10 overflow-x-auto max-w-[80%] px-2">
+                        <!-- Dots injected by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fasilitas, Ekstra, dan Gratis -->
+    <section id="fasilitas" class="py-12 md:py-20 bg-blue-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="mb-12 md:mb-16 animate-on-scroll">
+                <h2 class="text-2xl md:text-3xl font-bold text-center mb-8 md:mb-10">Fasilitas Sekolah</h2>
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 md:gap-6">
+                    <div onclick="openHighlightModal('ruangkelas')"
+                        class="text-center group p-3 md:p-4 rounded-2xl hover:bg-blue-100 transition duration-300 cursor-pointer hover:shadow-lg">
+                        <div
+                            class="w-12 h-12 md:w-16 md:h-16 bg-blue-100 rounded-2xl mx-auto mb-3 flex items-center justify-center text-blue-600 text-xl md:text-2xl group-hover:scale-110 transition duration-300">
+                            <i class="fas fa-school"></i>
+                        </div>
+                        <p class="font-semibold text-sm md:text-base">Ruang Kelas Nyaman</p>
+                    </div>
+                    <!-- Ulangi pola ini untuk fasilitas lain dengan icon size responsif -->
+                    <div onclick="openHighlightModal('uks')"
+                        class="text-center group p-3 md:p-4 rounded-2xl hover:bg-green-100 transition duration-300 cursor-pointer hover:shadow-lg">
+                        <div
+                            class="w-12 h-12 md:w-16 md:h-16 bg-green-100 rounded-2xl mx-auto mb-3 flex items-center justify-center text-green-600 text-xl md:text-2xl group-hover:scale-110 transition duration-300">
+                            <i class="fas fa-user-nurse"></i>
+                        </div>
+                        <p class="font-semibold text-sm md:text-base">Ruang UKS</p>
+                    </div>
+                    <div onclick="openHighlightModal('labkomputer')"
+                        class="text-center group p-3 md:p-4 rounded-2xl hover:bg-purple-100 transition duration-300 cursor-pointer hover:shadow-lg">
+                        <div
+                            class="w-12 h-12 md:w-16 md:h-16 bg-purple-100 rounded-2xl mx-auto mb-3 flex items-center justify-center text-purple-600 text-xl md:text-2xl group-hover:scale-110 transition duration-300">
+                            <i class="fas fa-desktop"></i>
+                        </div>
+                        <p class="font-semibold text-sm md:text-base">Lab Komputer</p>
+                    </div>
+                    <div onclick="openHighlightModal('kamarmandi')"
+                        class="text-center group p-3 md:p-4 rounded-2xl hover:bg-cyan-100 transition duration-300 cursor-pointer hover:shadow-lg">
+                        <div
+                            class="w-12 h-12 md:w-16 md:h-16 bg-cyan-100 rounded-2xl mx-auto mb-3 flex items-center justify-center text-cyan-600 text-xl md:text-2xl group-hover:scale-110 transition duration-300">
+                            <i class="fas fa-restroom"></i>
+                        </div>
+                        <p class="font-semibold text-sm md:text-base">Kamar Mandi Bersih</p>
+                    </div>
+                    <div onclick="openHighlightModal('kantin')"
+                        class="text-center group p-3 md:p-4 rounded-2xl hover:bg-orange-100 transition duration-300 cursor-pointer hover:shadow-lg">
+                        <div
+                            class="w-12 h-12 md:w-16 md:h-16 bg-orange-100 rounded-2xl mx-auto mb-3 flex items-center justify-center text-orange-600 text-xl md:text-2xl group-hover:scale-110 transition duration-300">
+                            <i class="fas fa-utensils"></i>
+                        </div>
+                        <p class="font-semibold text-sm md:text-base">Kantin Sekolah</p>
+                    </div>
+                    <div onclick="openHighlightModal('ruangkantor')"
+                        class="text-center group p-3 md:p-4 rounded-2xl hover:bg-gray-100 transition duration-300 cursor-pointer hover:shadow-lg">
+                        <div
+                            class="w-12 h-12 md:w-16 md:h-16 bg-gray-200 rounded-2xl mx-auto mb-3 flex items-center justify-center text-gray-600 text-xl md:text-2xl group-hover:scale-110 transition duration-300">
+                            <i class="fas fa-briefcase"></i>
+                        </div>
+                        <p class="font-semibold text-sm md:text-base">Ruang Kantor</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="max-w-4xl mx-auto">
+                <!-- Ekstrakurikuler -->
+                <div
+                    class="bg-indigo-900 rounded-2xl md:rounded-3xl p-6 md:p-8 text-white relative overflow-hidden animate-on-scroll border-4 border-indigo-200">
+                    <div
+                        class="absolute top-0 right-0 opacity-10 text-8xl md:text-9xl transform translate-x-10 -translate-y-10">
+                        <i class="fas fa-basketball-ball"></i>
+                    </div>
+                    <h3 class="text-xl md:text-2xl font-bold mb-4 md:mb-6 flex items-center gap-3">
+                        <i class="fas fa-shapes text-yellow-300"></i> Ekstrakurikuler
+                    </h3>
+                    <div class="flex flex-wrap gap-2 md:gap-3 text-sm md:text-base">
+                        <span onclick="openHighlightModal('drumband')"
+                            class="px-3 py-1.5 md:px-4 md:py-2 bg-white/10 rounded-full border border-white/20 cursor-pointer hover:bg-white/20 hover:scale-105 transition">🥁
+                            Drumband</span>
+                        <span onclick="openHighlightModal('senitari')"
+                            class="px-3 py-1.5 md:px-4 md:py-2 bg-white/10 rounded-full border border-white/20 cursor-pointer hover:bg-white/20 hover:scale-105 transition">💃
+                            Seni Tari</span>
+                        <span onclick="openHighlightModal('hadroh')"
+                            class="px-3 py-1.5 md:px-4 md:py-2 bg-white/10 rounded-full border border-white/20 cursor-pointer hover:bg-white/20 hover:scale-105 transition">🥁
+                            Hadroh</span>
+                        <span onclick="openHighlightModal('pramuka')"
+                            class="px-3 py-1.5 md:px-4 md:py-2 bg-white/10 rounded-full border border-white/20 cursor-pointer hover:bg-white/20 hover:scale-105 transition">⚜️
+                            Pramuka</span>
+                        <span onclick="openHighlightModal('btq')"
+                            class="px-3 py-1.5 md:px-4 md:py-2 bg-white/10 rounded-full border border-white/20 cursor-pointer hover:bg-white/20 hover:scale-105 transition">📖
+                            BTQ</span>
+                        <span onclick="openHighlightModal('komputer_ekskul')"
+                            class="px-3 py-1.5 md:px-4 md:py-2 bg-white/10 rounded-full border border-white/20 cursor-pointer hover:bg-white/20 hover:scale-105 transition">💻
+                            Komputer</span>
+                        <span onclick="openHighlightModal('voli')"
+                            class="px-3 py-1.5 md:px-4 md:py-2 bg-white/10 rounded-full border border-white/20 cursor-pointer hover:bg-white/20 hover:scale-105 transition">🏐
+                            Voli</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Layanan Pengaduan & Aspirasi Section -->
+    <!-- Layanan Pengaduan & Aspirasi Section -->
+    <section id="pengaduan" class="py-12 md:py-20 bg-white border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10 md:mb-16 animate-on-scroll">
+                <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-4">Layanan Pengaduan & Aspirasi</h2>
+                <div class="w-16 md:w-20 h-1 bg-primary mx-auto rounded-full mb-6"></div>
+                <p class="text-gray-500 text-sm md:text-base max-w-2xl mx-auto">
+                    Wadah resmi untuk menyalurkan saran, masukan, aspirasi, atau pengaduan demi meningkatkan kualitas pendidikan dan pelayanan di SDN Candimulyo 01.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-5 gap-8 items-stretch">
+                <!-- Alur Pengaduan (Left Column - 2 Cols) -->
+                <div class="md:col-span-2 flex flex-col justify-between gap-6 md:h-full animate-on-scroll">
+                    <div class="bg-blue-50 p-6 rounded-2xl border border-blue-100 shadow-sm">
+                        <h3 class="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2">
+                            <i class="fas fa-info-circle text-primary"></i> Alur Layanan Pengaduan
+                        </h3>
+                        
+                        <div class="relative pl-8 space-y-6">
+                            <!-- Line connecting steps -->
+                            <div class="absolute left-3 top-2 bottom-2 w-0.5 bg-blue-200"></div>
+
+                            <!-- Step 1 -->
+                            <div class="relative">
+                                <div class="absolute -left-8 w-6.5 h-6.5 bg-primary text-white text-xs font-bold rounded-full flex items-center justify-center border-4 border-white shadow">1</div>
+                                <h4 class="font-bold text-gray-800 text-sm md:text-base">Isi Formulir</h4>
+                                <p class="text-gray-600 text-xs md:text-sm">Lengkapi data pengaduan Anda, pilih kategori yang sesuai, dan isi detail keluhan atau aspirasi.</p>
+                            </div>
+
+                            <!-- Step 2 -->
+                            <div class="relative">
+                                <div class="absolute -left-8 w-6.5 h-6.5 bg-primary text-white text-xs font-bold rounded-full flex items-center justify-center border-4 border-white shadow">2</div>
+                                <h4 class="font-bold text-gray-800 text-sm md:text-base">Kirim & Teruskan</h4>
+                                <p class="text-gray-600 text-xs md:text-sm">Setelah dikirim, data akan masuk ke sistem dan Anda akan diarahkan ke WhatsApp Kepala Sekolah untuk konfirmasi langsung.</p>
+                            </div>
+
+                            <!-- Step 3 -->
+                            <div class="relative">
+                                <div class="absolute -left-8 w-6.5 h-6.5 bg-primary text-white text-xs font-bold rounded-full flex items-center justify-center border-4 border-white shadow">3</div>
+                                <h4 class="font-bold text-gray-800 text-sm md:text-base">Verifikasi & Tindak Lanjut</h4>
+                                <p class="text-gray-600 text-xs md:text-sm">Pihak sekolah akan meninjau, melakukan verifikasi lapangan (jika diperlukan), dan mengambil tindakan penyelesaian.</p>
+                            </div>
+
+                            <!-- Step 4 -->
+                            <div class="relative">
+                                <div class="absolute -left-8 w-6.5 h-6.5 bg-accent text-white text-xs font-bold rounded-full flex items-center justify-center border-4 border-white shadow">✓</div>
+                                <h4 class="font-bold text-gray-800 text-sm md:text-base">Selesai</h4>
+                                <p class="text-gray-600 text-xs md:text-sm">Pengaduan diselesaikan dan hasil tindak lanjut dapat diinformasikan kepada pelapor.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Call Center/Hotline Card -->
+                    <div class="bg-gray-50 p-6 rounded-2xl border border-gray-200">
+                        <h4 class="font-bold text-gray-800 mb-2 flex items-center gap-2">
+                            <i class="fas fa-headset text-secondary"></i> Kontak Alternatif
+                        </h4>
+                        <p class="text-gray-600 text-xs md:text-sm mb-4">
+                            Jika memiliki kendala dalam pengisian formulir, silakan hubungi operator sekolah secara langsung.
+                        </p>
+                        <button onclick="chatOperatorWithLocation(event)"
+                            class="inline-flex items-center gap-2 bg-accent hover:bg-emerald-600 text-white font-bold py-2 px-4 rounded-xl text-sm transition shadow cursor-pointer">
+                            <i class="fab fa-whatsapp"></i> Chat Operator (Pak Mushthofa)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Form Pengaduan (Right Column - 3 Cols) -->
+                <div class="md:col-span-3 bg-white p-6 md:p-8 rounded-2xl border border-gray-100 shadow-lg animate-on-scroll md:h-full" style="transition-delay: 200ms;">
+                    <form id="pengaduanForm" onsubmit="submitComplaint(event)" class="space-y-4">
+                        <div class="flex items-center justify-between border-b border-gray-100 pb-3 mb-4">
+                            <h3 class="text-lg font-bold text-gray-900">Formulir Pengaduan Online</h3>
+                            <label class="inline-flex items-center gap-2 cursor-pointer">
+                                <input type="checkbox" id="is_anonim" class="rounded border-gray-300 text-primary focus:ring-primary w-4 h-4">
+                                <span class="text-xs md:text-sm font-semibold text-gray-600">Kirim Anonim</span>
+                            </label>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <!-- Nama Pelapor -->
+                            <div>
+                                <label class="block text-xs md:text-sm font-bold text-gray-700 mb-1">Nama Pelapor</label>
+                                <div class="relative">
+                                    <i class="fas fa-user absolute left-3 top-3 text-gray-400"></i>
+                                    <input type="text" id="nama_pelapor" required
+                                        class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition text-sm md:text-base"
+                                        placeholder="Nama Lengkap Anda">
+                                </div>
+                            </div>
+
+                            <!-- Status Pelapor -->
+                            <div>
+                                <label class="block text-xs md:text-sm font-bold text-gray-700 mb-1">Status Anda</label>
+                                <div class="relative">
+                                    <i class="fas fa-users absolute left-3 top-3 text-gray-400"></i>
+                                    <select id="status_pelapor" required
+                                        class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition text-sm md:text-base bg-white appearance-none">
+                                        <option value="" disabled selected>Pilih Status...</option>
+                                        <option value="Orang Tua Siswa">Orang Tua Siswa</option>
+                                        <option value="Siswa">Siswa</option>
+                                        <option value="Staf / Guru">Staf / Guru</option>
+                                        <option value="Warga Sekitar">Warga Sekitar</option>
+                                        <option value="Lainnya">Lainnya</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Kategori Pengaduan -->
+                            <div>
+                                <label class="block text-xs md:text-sm font-bold text-gray-700 mb-1">Kategori</label>
+                                <div class="relative">
+                                    <i class="fas fa-list absolute left-3 top-3 text-gray-400"></i>
+                                    <select id="kategori_pengaduan" required
+                                        class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition text-sm md:text-base bg-white appearance-none">
+                                        <option value="" disabled selected>Pilih Kategori...</option>
+                                        <option value="Sarana & Prasarana">Sarana & Prasarana</option>
+                                        <option value="Proses Belajar Mengajar">Proses Belajar Mengajar</option>
+                                        <option value="Pelayanan Administrasi">Pelayanan Administrasi</option>
+                                        <option value="Kebersihan & Keamanan">Kebersihan & Keamanan</option>
+                                        <option value="Kritik & Saran Lainnya">Kritik & Saran Lainnya</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- No HP WhatsApp -->
+                            <div>
+                                <label class="block text-xs md:text-sm font-bold text-gray-700 mb-1">Nomor WhatsApp Aktif</label>
+                                <div class="relative">
+                                    <i class="fab fa-whatsapp absolute left-3 top-3 text-gray-400"></i>
+                                    <input type="tel" id="comp_no_hp" required
+                                        class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition text-sm md:text-base"
+                                        placeholder="08xxxxxxxxxx">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Judul Pengaduan -->
+                        <div>
+                            <label class="block text-xs md:text-sm font-bold text-gray-700 mb-1">Judul Aspirasi / Pengaduan</label>
+                            <div class="relative">
+                                <i class="fas fa-heading absolute left-3 top-3 text-gray-400"></i>
+                                <input type="text" id="judul_pengaduan" required
+                                    class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition text-sm md:text-base"
+                                    placeholder="Contoh: Perbaikan Genteng Bocor / Saran Ekstra">
+                            </div>
+                        </div>
+
+                        <!-- Isi Pengaduan -->
+                        <div>
+                            <label class="block text-xs md:text-sm font-bold text-gray-700 mb-1">Isi Detail Pengaduan</label>
+                            <div class="relative">
+                                <i class="fas fa-edit absolute left-3 top-3 text-gray-400"></i>
+                                <textarea id="isi_pengaduan" required rows="4"
+                                    class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition text-sm md:text-base"
+                                    placeholder="Jelaskan secara rinci permasalahan, saran, atau masukan Anda..."></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Submit Buttons -->
+                        <div class="pt-2">
+                            <button type="submit" id="comp-btn-kirim"
+                                class="w-full bg-primary hover:bg-blue-700 text-white font-bold py-2.5 md:py-3 px-4 rounded-xl shadow-lg transform active:scale-95 transition flex items-center justify-center gap-2 text-sm md:text-base cursor-pointer">
+                                <i class="fas fa-paper-plane"></i> Kirim Laporan Pengaduan
+                            </button>
+                            <button type="button" id="comp-btn-loading"
+                                class="hidden w-full bg-gray-400 text-white font-bold py-2.5 md:py-3 px-4 rounded-xl shadow-lg cursor-not-allowed flex items-center justify-center gap-2 text-sm md:text-base">
+                                <i class="fas fa-circle-notch fa-spin"></i> Mengirim Laporan...
+                            </button>
+                            <p class="text-[10px] md:text-xs text-center text-gray-500 mt-2">
+                                Laporan akan dikirim ke Kepala Sekolah demi percepatan tindak lanjut.
+                            </p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Media & Final CTA Section -->
+    <section class="py-12 md:py-20 bg-blue-50">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Social Media Section -->
+            <div class="text-center mb-12 md:mb-16 animate-on-scroll">
+                <h2 class="text-xl md:text-2xl font-bold text-gray-900 mb-6 md:mb-8">Ikuti Kami di Media Sosial</h2>
+                <div class="flex flex-wrap justify-center gap-3 md:gap-4">
+                    <a href="https://youtube.com/c/SDNCANDIMULYO01" target="_blank"
+                        class="bg-red-600 text-white px-4 py-2 md:px-6 md:py-3 rounded-full font-bold flex items-center gap-2 hover:bg-red-700 transition transform hover:-translate-y-1 shadow-md text-sm md:text-base">
+                        <i class="fab fa-youtube text-lg md:text-xl"></i> YouTube
+                    </a>
+                    <a href="https://instagram.com/sdncandimulyo01" target="_blank"
+                        class="bg-gradient-to-tr from-yellow-400 via-red-500 to-purple-600 text-white px-4 py-2 md:px-6 md:py-3 rounded-full font-bold flex items-center gap-2 hover:opacity-90 transition transform hover:-translate-y-1 shadow-md text-sm md:text-base">
+                        <i class="fab fa-instagram text-lg md:text-xl"></i> Instagram
+                    </a>
+                    <a href="https://facebook.com/SDNCandimulyo01" target="_blank"
+                        class="bg-blue-600 text-white px-4 py-2 md:px-6 md:py-3 rounded-full font-bold flex items-center gap-2 hover:bg-blue-700 transition transform hover:-translate-y-1 shadow-md text-sm md:text-base">
+                        <i class="fab fa-facebook-f text-lg md:text-xl"></i> Facebook
+                    </a>
+                    <a href="https://ppdbsdncandimulyo01.netlify.app/" target="_blank"
+                        class="bg-green-600 text-white px-4 py-2 md:px-6 md:py-3 rounded-full font-bold flex items-center gap-2 hover:bg-green-700 transition transform hover:-translate-y-1 shadow-md text-sm md:text-base">
+                        <i class="fas fa-globe text-lg md:text-xl"></i> Website
+                    </a>
+                </div>
+            </div>
+
+            <!-- Final CTA -->
+            <div class="text-center mt-12 md:mt-16 animate-on-scroll">
+                <h2 class="text-2xl md:text-3xl font-extrabold text-gray-900 mb-3 md:mb-4">🌈 AYOK SEKOLAH DI SDN
+                    CANDIMULYO 01</h2>
+                <p class="text-lg md:text-xl text-gray-600 mb-6 md:mb-8 max-w-2xl mx-auto px-4">Bersama SDN Candimulyo
+                    01, wujudkan masa depan gemilang anak Indonesia!</p>
+                <div class="flex justify-center gap-2 md:gap-4 text-xs md:text-sm font-bold text-gray-400 flex-wrap">
+                    <span>#Cerdas</span> &bull; <span>#Berkarakter</span> &bull; <span>#Berprestasi</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-6 md:py-8 border-t border-gray-700">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="font-bold brand-font text-lg md:text-xl mb-2">SDN CANDIMULYO 01</p>
+            <p class="text-gray-400 text-xs md:text-sm mb-4">Jl. Borobudur No. 56, Kec. Dolopo, Kab. Madiun
+                Prov. Jawa Timur</p>
+            <p class="text-gray-500 text-xs md:text-sm">&copy; 2026 SDN Candimulyo 01. Created by Fudak Winduko</p>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" onclick="scrollToTop()"
+        class="fixed bottom-20 md:bottom-24 right-4 md:right-6 z-30 bg-white text-gray-500 hover:bg-primary hover:text-white border border-gray-200 w-10 h-10 md:w-12 md:h-12 rounded-full shadow-xl flex items-center justify-center transition-all duration-300 transform translate-y-10 opacity-0 pointer-events-none text-lg"
+        aria-label="Kembali ke atas">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Floating Complaint Button -->
+    <button onclick="openComplaintModal()"
+        class="fixed bottom-4 md:bottom-6 right-4 md:right-6 z-40 bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 md:py-3 md:px-5 rounded-full shadow-2xl flex items-center gap-2 md:gap-3 transition transform hover:scale-105 border-2 border-white animate-bounce cursor-pointer text-sm md:text-base">
+        <i class="fas fa-comments text-lg md:text-xl"></i>
+        <span>Kirim Pengaduan</span>
+    </button>
+
+    <!-- Teacher Detail Modal -->
+    <div id="teacher-modal" class="fixed inset-0 z-[100] hidden">
+        <!-- Backdrop -->
+        <div class="absolute inset-0 bg-black bg-opacity-60 backdrop-blur-sm transition-opacity" onclick="closeModal()">
+        </div>
+
+        <!-- Modal Content -->
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div id="modal-content"
+                class="bg-white rounded-2xl md:rounded-3xl shadow-2xl max-w-md w-full relative z-10 overflow-hidden transform scale-90 opacity-0 transition-all duration-300 mx-auto">
+                <!-- Header with Foto Pas -->
+                <div class="bg-gradient-to-r from-primary to-blue-600 p-6 text-center relative">
+                    <button onclick="closeModal()"
+                        class="absolute top-4 right-4 text-white/80 hover:text-white transition z-20">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                    <!-- Pas Foto Container -->
+                    <div class="relative inline-block mb-3">
+                        <img id="modal-foto" src="" alt="Foto Guru"
+                            class="w-28 h-36 md:w-32 md:h-40 object-cover rounded-lg shadow-xl border-4 border-white bg-gray-200">
+                    </div>
+                    <h3 id="modal-nama" class="text-xl md:text-2xl font-bold text-white mb-1">Nama Guru</h3>
+                    <span id="modal-jabatan"
+                        class="inline-block bg-blue-800 text-white text-xs px-3 py-1 rounded-full font-semibold uppercase tracking-wider">Jabatan</span>
+                </div>
+
+                <!-- Body -->
+                <div class="p-6">
+                    <div class="mb-5 text-center">
+                        <label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">NIP</label>
+                        <p id="modal-nip" class="text-base md:text-lg font-mono font-semibold text-gray-800 pb-2">
+                            19800101 200501 1 001</p>
+                    </div>
+
+                    <!-- WhatsApp Button -->
+                    <a id="modal-wa-link" href="#" target="_blank"
+                        class="flex items-center justify-center gap-3 w-full bg-green-500 hover:bg-green-600 text-white font-bold py-3 md:py-3.5 px-4 rounded-xl transition transform hover:-translate-y-1 shadow-lg mb-6 group text-sm md:text-base">
+                        <i class="fab fa-whatsapp text-xl md:text-2xl group-hover:animate-bounce"></i>
+                        <span>Hubungi via WhatsApp</span>
+                    </a>
+
+                    <div class="bg-yellow-50 rounded-xl p-5 border border-yellow-100 relative">
+                        <i
+                            class="fas fa-quote-left text-yellow-300 absolute top-3 left-3 text-xl md:text-2xl opacity-50"></i>
+                        <p id="modal-quote"
+                            class="text-center italic text-gray-700 font-medium relative z-10 pt-2 px-2 text-sm md:text-base">
+                            "Kata-kata motivasi akan muncul di sini sesuai dengan data guru yang diklik."
+                        </p>
+                        <i
+                            class="fas fa-quote-right text-yellow-300 absolute bottom-3 right-3 text-xl md:text-2xl opacity-50"></i>
+                    </div>
+
+                    <button onclick="closeModal()"
+                        class="w-full mt-6 bg-gray-100 hover:bg-gray-200 text-gray-800 font-bold py-2 md:py-3 rounded-xl transition text-sm md:text-base">
+                        Tutup
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Achievement Modal -->
+    <div id="achievement-modal" class="fixed inset-0 z-[101] hidden">
+        <!-- Backdrop -->
+        <div class="absolute inset-0 bg-black bg-opacity-80 backdrop-blur-sm transition-opacity"
+            onclick="closeAchievementModal()"></div>
+
+        <!-- Modal Content -->
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div id="ach-modal-content"
+                class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full relative z-10 overflow-hidden transform scale-90 opacity-0 transition-all duration-300 mx-auto">
+                <button onclick="closeAchievementModal()"
+                    class="absolute top-4 right-4 bg-black/50 hover:bg-black/70 text-white rounded-full w-10 h-10 flex items-center justify-center transition z-20">
+                    <i class="fas fa-times"></i>
+                </button>
+
+                <!-- Image Container with SLIDER CONTROLS -->
+                <div class="w-full aspect-[16/9] bg-gray-200 relative group">
+                    <img id="ach-foto" src="" alt="Foto Prestasi"
+                        class="w-full h-full object-contain object-center transition-opacity duration-300 bg-gray-100">
+
+                    <!-- Navigation Arrows -->
+                    <button id="prev-slide" onclick="changeSlide(-1)"
+                        class="absolute left-4 top-1/2 transform -translate-y-1/2 bg-black/30 hover:bg-black/60 text-white p-3 rounded-full backdrop-blur-sm transition hidden z-20">
+                        <i class="fas fa-chevron-left text-lg"></i>
+                    </button>
+                    <button id="next-slide" onclick="changeSlide(1)"
+                        class="absolute right-4 top-1/2 transform -translate-y-1/2 bg-black/30 hover:bg-black/60 text-white p-3 rounded-full backdrop-blur-sm transition hidden z-20">
+                        <i class="fas fa-chevron-right text-lg"></i>
+                    </button>
+
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end p-6 pointer-events-none">
+                        <div>
+                            <span id="ach-sub"
+                                class="inline-block bg-secondary text-white text-[10px] md:text-xs px-2 py-1 rounded mb-2 font-bold uppercase tracking-wider">Kategori</span>
+                            <h3 id="ach-judul" class="text-xl md:text-3xl font-bold text-white leading-tight">Judul
+                                Prestasi</h3>
+                        </div>
+                    </div>
+
+                    <!-- Dots Indicator -->
+                    <div id="achievement-dots"
+                        class="absolute bottom-4 left-0 right-0 flex justify-center gap-2 z-20 pointer-events-auto">
+                    </div>
+                </div>
+
+                <!-- Body -->
+                <div class="p-6 md:p-8">
+                    <p id="ach-desc" class="text-gray-600 text-base md:text-lg leading-relaxed">
+                        Deskripsi prestasi akan muncul di sini.
+                    </p>
+                    <div class="mt-6 pt-4 border-t border-gray-100 flex justify-end">
+                        <button onclick="closeAchievementModal()"
+                            class="px-6 py-2 bg-primary text-white rounded-lg hover:bg-blue-700 transition font-semibold text-sm md:text-base">
+                            Tutup
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Highlight Info Modal -->
+    <div id="highlight-modal" class="fixed inset-0 z-[101] hidden">
+        <!-- Backdrop -->
+        <div class="absolute inset-0 bg-black bg-opacity-80 backdrop-blur-sm transition-opacity"
+            onclick="closeHighlightModal()"></div>
+
+        <!-- Modal Content -->
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div id="highlight-modal-content"
+                class="bg-white rounded-2xl shadow-2xl max-w-lg w-full relative z-10 overflow-hidden transform scale-90 opacity-0 transition-all duration-300 mx-auto">
+                <button onclick="closeHighlightModal()"
+                    class="absolute top-4 right-4 bg-black/50 hover:bg-black/70 text-white rounded-full w-10 h-10 flex items-center justify-center transition z-20">
+                    <i class="fas fa-times"></i>
+                </button>
+
+                <!-- Header with Icon -->
+                <div id="highlight-header" class="p-6 md:p-8 text-center relative overflow-hidden">
+                    <div class="absolute inset-0 opacity-10" id="highlight-bg"></div>
+                    <i id="highlight-icon" class="text-5xl md:text-6xl mb-4 relative z-10"></i>
+                    <h3 id="highlight-title" class="text-2xl md:text-3xl font-bold relative z-10"></h3>
+                </div>
+
+                <!-- Body -->
+                <div class="p-6 md:p-8 pt-0">
+                    <p id="highlight-desc" class="text-gray-600 text-base md:text-lg leading-relaxed mb-6">
+                    </p>
+
+                    <div id="highlight-points" class="space-y-3 mb-6">
+                    </div>
+
+                    <button onclick="closeHighlightModal()"
+                        class="w-full bg-primary text-white font-bold py-3 rounded-xl hover:bg-blue-700 transition shadow-lg">
+                        Tutup
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Complaint Modal -->
+    <div id="complaint-modal" class="fixed inset-0 z-[102] hidden">
+        <!-- Backdrop -->
+        <div class="absolute inset-0 bg-black bg-opacity-70 backdrop-blur-sm transition-opacity"
+            onclick="closeComplaintModal()"></div>
+
+        <!-- Modal Content -->
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div id="comp-modal-content"
+                class="bg-white rounded-2xl shadow-2xl max-w-lg w-full relative z-10 overflow-hidden transform scale-90 opacity-0 transition-all duration-300 mx-auto max-h-[90vh] flex flex-col">
+
+                <!-- Header -->
+                <div class="bg-gradient-to-r from-primary to-blue-600 p-5 md:p-6 text-white relative flex-shrink-0">
+                    <button onclick="closeComplaintModal()"
+                        class="absolute top-4 right-4 text-white/80 hover:text-white transition z-20">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                    <h3 class="text-xl md:text-2xl font-bold mb-1"><i class="fas fa-comments mr-2"></i> Layanan Pengaduan Online
+                    </h3>
+                    <p class="text-blue-100 text-xs md:text-sm">Kirim aspirasi atau keluhan ke SDN Candimulyo 01</p>
+                </div>
+
+                <!-- Form Body (Scrollable) -->
+                <div class="p-5 md:p-8 overflow-y-auto custom-scrollbar flex-grow">
+                    <form id="popPengaduanForm" onsubmit="submitPopComplaint(event)">
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between border-b border-gray-100 pb-2">
+                                <span class="text-xs md:text-sm font-bold text-gray-700">Detail Identitas</span>
+                                <label class="inline-flex items-center gap-2 cursor-pointer">
+                                    <input type="checkbox" id="pop_is_anonim" class="rounded border-gray-300 text-primary focus:ring-primary w-4 h-4">
+                                    <span class="text-xs md:text-sm font-semibold text-gray-600">Kirim Anonim</span>
+                                </label>
+                            </div>
+
+                            <!-- Nama Pelapor -->
+                            <div>
+                                <label class="block text-xs md:text-sm font-bold text-gray-700 mb-1">Nama Pelapor</label>
+                                <div class="relative">
+                                    <i class="fas fa-user absolute left-3 top-3 text-gray-400"></i>
+                                    <input type="text" id="pop_nama_pelapor" required
+                                        class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition text-sm md:text-base"
+                                        placeholder="Nama Lengkap Anda">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <!-- Status Pelapor -->
+                                <div>
+                                    <label class="block text-xs md:text-sm font-bold text-gray-700 mb-1">Status Anda</label>
+                                    <div class="relative">
+                                        <i class="fas fa-users absolute left-3 top-3 text-gray-400"></i>
+                                        <select id="pop_status_pelapor" required
+                                            class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition text-sm md:text-base bg-white appearance-none">
+                                            <option value="" disabled selected>Pilih Status...</option>
+                                            <option value="Orang Tua Siswa">Orang Tua Siswa</option>
+                                            <option value="Siswa">Siswa</option>
+                                            <option value="Staf / Guru">Staf / Guru</option>
+                                            <option value="Warga Sekitar">Warga Sekitar</option>
+                                            <option value="Lainnya">Lainnya</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <!-- Kategori Pengaduan -->
+                                <div>
+                                    <label class="block text-xs md:text-sm font-bold text-gray-700 mb-1">Kategori</label>
+                                    <div class="relative">
+                                        <i class="fas fa-list absolute left-3 top-3 text-gray-400"></i>
+                                        <select id="pop_kategori_pengaduan" required
+                                            class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition text-sm md:text-base bg-white appearance-none">
+                                            <option value="" disabled selected>Pilih Kategori...</option>
+                                            <option value="Sarana & Prasarana">Sarana & Prasarana</option>
+                                            <option value="Proses Belajar Mengajar">Proses Belajar Mengajar</option>
+                                            <option value="Pelayanan Administrasi">Pelayanan Administrasi</option>
+                                            <option value="Kebersihan & Keamanan">Kebersihan & Keamanan</option>
+                                            <option value="Kritik & Saran Lainnya">Kritik & Saran Lainnya</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- No HP WhatsApp -->
+                            <div>
+                                <label class="block text-xs md:text-sm font-bold text-gray-700 mb-1">Nomor WhatsApp Aktif</label>
+                                <div class="relative">
+                                    <i class="fab fa-whatsapp absolute left-3 top-3 text-gray-400"></i>
+                                    <input type="tel" id="pop_comp_no_hp" required
+                                        class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition text-sm md:text-base"
+                                        placeholder="08xxxxxxxxxx">
+                                </div>
+                            </div>
+
+                            <!-- Judul Pengaduan -->
+                            <div>
+                                <label class="block text-xs md:text-sm font-bold text-gray-700 mb-1">Judul Aspirasi / Pengaduan</label>
+                                <div class="relative">
+                                    <i class="fas fa-heading absolute left-3 top-3 text-gray-400"></i>
+                                    <input type="text" id="pop_judul_pengaduan" required
+                                        class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition text-sm md:text-base"
+                                        placeholder="Contoh: Perbaikan Genteng Bocor / Saran Ekstra">
+                                </div>
+                            </div>
+
+                            <!-- Isi Pengaduan -->
+                            <div>
+                                <label class="block text-xs md:text-sm font-bold text-gray-700 mb-1">Isi Detail Pengaduan</label>
+                                <div class="relative">
+                                    <i class="fas fa-edit absolute left-3 top-3 text-gray-400"></i>
+                                    <textarea id="pop_isi_pengaduan" required rows="3"
+                                        class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition text-sm md:text-base"
+                                        placeholder="Jelaskan secara rinci keluhan, masukan, atau saran Anda..."></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 md:mt-8">
+                            <!-- Tombol Submit dengan Loading State -->
+                            <button type="submit" id="pop-comp-btn-kirim"
+                                class="w-full bg-primary hover:bg-blue-700 text-white font-bold py-2.5 md:py-3 px-4 rounded-xl shadow-lg transform active:scale-95 transition flex items-center justify-center gap-2 text-sm md:text-base cursor-pointer">
+                                <i class="fas fa-paper-plane"></i> Kirim Laporan Pengaduan
+                            </button>
+                            <button type="button" id="pop-comp-btn-loading"
+                                class="hidden w-full bg-gray-400 text-white font-bold py-2.5 md:py-3 px-4 rounded-xl shadow-lg cursor-not-allowed flex items-center justify-center gap-2 text-sm md:text-base">
+                                <i class="fas fa-circle-notch fa-spin"></i> Mengirim Laporan...
+                            </button>
+
+                            <p class="text-[10px] md:text-xs text-center text-gray-500 mt-3">
+                                Laporan akan dikirim ke Kepala Sekolah demi percepatan tindak lanjut.
+                            </p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Consolidated Scripts -->
+    <script src="script.js" defer></script>
+</body>
+
+</html>
